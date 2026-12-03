@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { RefreshCw } from 'lucide-react';
 import { EDITORIAL_QUOTES } from '../data/defaults';
 import { ApplicationStatus, JobApplication } from '../types/career';
+import { KariMascot } from './KariMascot';
 
 interface SummaryStripProps {
   applications: JobApplication[];
@@ -39,7 +40,6 @@ export function SummaryStrip({ applications, userName }: SummaryStripProps) {
     const interviewRate =
       submitted.length > 0 ? Math.round((interviewed.length / submitted.length) * 100) : 0;
 
-    // Find most frequent stopStage among rejected applications
     const rejectedWithStage = applications.filter(
       (a) => a.status === 'Ditolak/Gugur' && a.stopStage.trim().length > 0
     );
@@ -77,7 +77,7 @@ export function SummaryStrip({ applications, userName }: SummaryStripProps) {
     };
   }, [applications]);
 
-  const { activeQuote, progressNote } = useMemo(() => {
+  const { activeQuote, progressNote, mood } = useMemo(() => {
     let context: 'rejection' | 'interview' | 'progress' | 'general' = 'general';
     let note = 'Mulai catat lowongan incaranmu dan pantau setiap tahapannya dengan tenang.';
 
@@ -86,7 +86,7 @@ export function SummaryStrip({ applications, userName }: SummaryStripProps) {
       note = `${userName ? `${userName}, saat` : 'Saat'} ini ada ${stats.activeInterviews} proses tahap wawancara atau offering yang aktif. Siapkan catatan pengalaman terbaikmu.`;
     } else if (stats.rejectedCount > 0 && stats.inProcess === 0) {
       context = 'rejection';
-      note = `Tercatat ${stats.rejectedCount} lamaran yang gugur. Setiap evaluasi tahap berhenti membantumu memfokuskan latihan pada hal yang paling berdampak.`;
+      note = `Tercatat ${stats.rejectedCount} lamaran yang gugur. Evaluasi tahap berhenti membantumu memfokuskan latihan pada hal yang paling berdampak.`;
     } else if (stats.rejectedCount > 0) {
       context = 'rejection';
       note = `Meski ada ${stats.rejectedCount} proses yang terhenti, ${stats.inProcess} lamaran lainnya masih berjalan. Terus evaluasi dan jaga ritme belajarmu.`;
@@ -96,82 +96,97 @@ export function SummaryStrip({ applications, userName }: SummaryStripProps) {
     }
 
     const pool = EDITORIAL_QUOTES.filter((q) => q.context === context);
-    const fallbackPool = EDITORIAL_QUOTES;
-    const chosenPool = pool.length > 0 ? pool : fallbackPool;
+    const chosenPool = pool.length > 0 ? pool : EDITORIAL_QUOTES;
     const index = (new Date().getDate() + quoteOffset) % chosenPool.length;
 
     return {
       activeQuote: chosenPool[index],
       progressNote: note,
+      mood: context,
     };
   }, [stats, quoteOffset, userName]);
 
   return (
-    <section aria-label="Ringkasan progres lamaran" className="space-y-4">
-      {/* 4-column hairline summary grid */}
-      <div className="grid grid-cols-2 divide-y divide-[#E5E7EB] overflow-hidden rounded-lg border border-[#E5E7EB] bg-white lg:grid-cols-4 lg:divide-x lg:divide-y-0">
-        <div className="p-4 sm:p-5">
-          <p className="text-xs font-medium text-[#6B7280]">Total Lamaran</p>
-          <p className="mt-1.5 font-mono text-2xl font-medium tabular-nums text-[#1F2937]">
-            {stats.total}
-          </p>
-          <p className="mt-1 text-xs text-[#6B7280]">
-            {stats.submittedCount} sudah dikirim
-          </p>
+    <section aria-label="Ringkasan progres dan motivasi" className="space-y-3 sm:space-y-4">
+      {/* Compact Editorial Banner with Kari Mascot */}
+      <div className="flex flex-col justify-between gap-3 rounded-lg border border-[#E5E7EB] bg-white px-4 py-3.5 sm:flex-row sm:items-center sm:px-5 sm:py-4">
+        <div className="flex items-start gap-3 sm:items-center sm:gap-4">
+          <KariMascot mood={mood} />
+          <div className="min-w-0 space-y-1">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-medium text-[#1E3A8A]">Catatan Kari</span>
+              <button
+                type="button"
+                onClick={() => setQuoteOffset((prev) => prev + 1)}
+                className="inline-flex min-h-[36px] items-center gap-1 rounded border border-[#E5E7EB] bg-[#FAFAFA] px-2.5 py-1 text-xs font-medium text-[#4B5563] whitespace-nowrap hover:bg-[#F3F4F6] hover:text-[#1F2937] transition-colors sm:hidden"
+              >
+                <RefreshCw className="h-3 w-3" aria-hidden="true" />
+                <span>Kutipan lain</span>
+              </button>
+            </div>
+            <p className="font-serif text-sm italic leading-snug text-[#1F2937] sm:text-base sm:leading-relaxed">
+              “{activeQuote.text}”
+            </p>
+            <p className="text-xs leading-relaxed text-[#4B5563]">
+              {progressNote}
+            </p>
+          </div>
         </div>
 
-        <div className="p-4 sm:p-5">
-          <p className="text-xs font-medium text-[#6B7280]">Sedang Diproses</p>
-          <p className="mt-1.5 font-mono text-2xl font-medium tabular-nums text-[#1E3A8A]">
-            {stats.inProcess}
-          </p>
-          <p className="mt-1 text-xs text-[#6B7280]">
-            Applied hingga Offering
-          </p>
-        </div>
-
-        <div className="p-4 sm:p-5">
-          <p className="text-xs font-medium text-[#6B7280]">Tingkat Panggilan Interview</p>
-          <p className="mt-1.5 font-mono text-2xl font-medium tabular-nums text-[#065F46]">
-            {stats.interviewRate}%
-          </p>
-          <p className="mt-1 text-xs text-[#6B7280]">
-            Dari total lamaran terkirim
-          </p>
-        </div>
-
-        <div className="p-4 sm:p-5">
-          <p className="text-xs font-medium text-[#6B7280]">Tahap Paling Sering Gugur</p>
-          <p
-            className="mt-1.5 truncate text-base font-semibold text-[#1F2937] sm:text-lg"
-            title={stats.topStopStage}
-          >
-            {stats.topStopStage}
-          </p>
-          <p className="mt-1 text-xs text-[#6B7280]">
-            {stats.topStopCount > 0 ? `${stats.topStopCount} kali tercatat` : 'Catat evaluasi saat ditolak'}
-          </p>
-        </div>
-      </div>
-
-      {/* Editorial Daily Quote & Progress */}
-      <div className="flex flex-col justify-between gap-4 rounded-lg border border-[#E5E7EB] bg-white px-5 py-4 sm:flex-row sm:items-center">
-        <div className="space-y-1.5">
-          <p className="font-serif text-base italic leading-relaxed text-[#1F2937]">
-            “{activeQuote.text}”
-          </p>
-          <p className="text-xs text-[#4B5563]">
-            {progressNote}
-          </p>
-        </div>
         <button
           type="button"
           onClick={() => setQuoteOffset((prev) => prev + 1)}
-          className="inline-flex items-center gap-1.5 self-start rounded-md border border-[#E5E7EB] bg-[#FAFAFA] px-3 py-1.5 text-xs font-medium text-[#4B5563] whitespace-nowrap shrink-0 hover:bg-[#F3F4F6] hover:text-[#1F2937] transition-colors sm:self-center"
+          className="hidden min-h-[40px] items-center gap-1.5 rounded-md border border-[#E5E7EB] bg-[#FAFAFA] px-3 py-1.5 text-xs font-medium text-[#4B5563] whitespace-nowrap shrink-0 hover:bg-[#F3F4F6] hover:text-[#1F2937] transition-colors sm:inline-flex"
         >
           <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Kutipan lain</span>
         </button>
+      </div>
+
+      {/* 2-column mobile / 4-column desktop hairline summary grid */}
+      <div className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-[#E5E7EB] bg-[#E5E7EB] lg:grid-cols-4">
+        <div className="bg-white p-3.5 sm:p-5">
+          <p className="text-xs font-medium text-[#6B7280]">Total Lamaran</p>
+          <p className="mt-1 font-mono text-xl font-medium tabular-nums text-[#1F2937] sm:mt-1.5 sm:text-2xl">
+            {stats.total}
+          </p>
+          <p className="mt-0.5 text-[11px] text-[#6B7280] sm:mt-1 sm:text-xs">
+            {stats.submittedCount} sudah dikirim
+          </p>
+        </div>
+
+        <div className="bg-white p-3.5 sm:p-5">
+          <p className="text-xs font-medium text-[#6B7280]">Sedang Diproses</p>
+          <p className="mt-1 font-mono text-xl font-medium tabular-nums text-[#1E3A8A] sm:mt-1.5 sm:text-2xl">
+            {stats.inProcess}
+          </p>
+          <p className="mt-0.5 text-[11px] text-[#6B7280] sm:mt-1 sm:text-xs">
+            Applied hingga Offering
+          </p>
+        </div>
+
+        <div className="bg-white p-3.5 sm:p-5">
+          <p className="text-xs font-medium text-[#6B7280]">Panggilan Interview</p>
+          <p className="mt-1 font-mono text-xl font-medium tabular-nums text-[#065F46] sm:mt-1.5 sm:text-2xl">
+            {stats.interviewRate}%
+          </p>
+          <p className="mt-0.5 text-[11px] text-[#6B7280] sm:mt-1 sm:text-xs">
+            Dari lamaran terkirim
+          </p>
+        </div>
+
+        <div className="bg-white p-3.5 sm:p-5">
+          <p className="text-xs font-medium text-[#6B7280]">Sering Gugur di</p>
+          <p
+            className="mt-1 truncate text-sm font-semibold text-[#1F2937] sm:mt-1.5 sm:text-lg"
+            title={stats.topStopStage}
+          >
+            {stats.topStopStage}
+          </p>
+          <p className="mt-0.5 text-[11px] text-[#6B7280] sm:mt-1 sm:text-xs">
+            {stats.topStopCount > 0 ? `${stats.topStopCount} kali tercatat` : 'Catat evaluasi'}
+          </p>
+        </div>
       </div>
     </section>
   );

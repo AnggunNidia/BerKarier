@@ -18,9 +18,9 @@ import {
 export default function App() {
   const [activeTab, setActiveTab] = useState<AppTab>('tracker');
   const [findSubTabKey, setFindSubTabKey] = useState<{
-    tab: 'launcher' | 'rss' | 'clipper';
+    tab: 'search' | 'rss' | 'clipper';
     nonce: number;
-  }>({ tab: 'launcher', nonce: 0 });
+  }>({ tab: 'search', nonce: 0 });
 
   const [profile, setProfile] = useState<UserProfile>(() => loadProfile());
   const [applications, setApplications] = useState<JobApplication[]>(() => loadApplications());
@@ -105,7 +105,7 @@ export default function App() {
         onQuickAdd={handleQuickAdd}
       />
 
-      <main className="mx-auto w-full max-w-[1160px] flex-1 px-4 py-6 sm:px-6 sm:py-8">
+      <main className="mx-auto w-full max-w-[1160px] flex-1 px-4 pt-5 pb-8 sm:px-6 sm:py-8">
         {activeTab === 'tracker' && (
           <TrackerTab
             applications={applications}
@@ -123,8 +123,10 @@ export default function App() {
             key={findSubTabKey.nonce}
             profile={profile}
             geminiApiKey={geminiApiKey}
+            savedApplications={applications}
             initialSubTab={findSubTabKey.tab}
             onAddApplication={handleAddApplication}
+            onGoToTracker={() => setActiveTab('tracker')}
             onGoToProfile={() => setActiveTab('profile')}
           />
         )}
@@ -143,7 +145,7 @@ export default function App() {
         )}
       </main>
 
-      <footer className="border-t border-[#E5E7EB] bg-white py-4">
+      <footer className="border-t border-[#E5E7EB] bg-white pt-4 pb-24 md:py-4">
         <div className="mx-auto flex max-w-[1160px] items-center justify-between gap-2 px-4 text-xs text-[#6B7280] sm:px-6">
           <span>BerKarier — Data tersimpan secara lokal di browser perangkat Anda.</span>
         </div>

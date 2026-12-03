@@ -106,9 +106,9 @@ export function ProfileSettingsTab({
   };
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-6 sm:space-y-8">
       <div className="border-b border-[#E5E7EB] pb-4">
-        <h1 className="font-serif text-2xl font-semibold text-[#1F2937]">
+        <h1 className="font-serif text-xl font-semibold text-[#1F2937] sm:text-2xl">
           Profil & Pengaturan
         </h1>
         <p className="mt-0.5 text-sm text-[#4B5563]">
@@ -116,11 +116,11 @@ export function ProfileSettingsTab({
         </p>
       </div>
 
-      <div className="grid gap-8 lg:grid-cols-12 items-start">
+      <div className="grid gap-6 lg:grid-cols-12 lg:gap-8 items-start">
         {/* Left: User Profile Form */}
         <form
           onSubmit={handleProfileSubmit}
-          className="lg:col-span-7 rounded-lg border border-[#E5E7EB] bg-white p-5 sm:p-6 space-y-5"
+          className="lg:col-span-7 rounded-lg border border-[#E5E7EB] bg-white p-4 sm:p-6 space-y-5"
         >
           <div>
             <h2 className="font-serif text-lg font-semibold text-[#1F2937]">
@@ -142,7 +142,7 @@ export function ProfileSettingsTab({
                 value={formProfile.name}
                 onChange={(e) => setFormProfile({ ...formProfile, name: e.target.value })}
                 placeholder="Nama Anda"
-                className="mt-1 w-full rounded-md border border-[#E5E7EB] bg-[#FAFAFA] px-3 py-2 text-sm text-[#1F2937] focus:border-[#1E3A8A] focus:bg-white focus:outline-none"
+                className="mt-1 min-h-[44px] w-full rounded-md border border-[#E5E7EB] bg-[#FAFAFA] px-3 py-2 text-base text-[#1F2937] focus:border-[#1E3A8A] focus:bg-white focus:outline-none md:min-h-[38px] md:text-sm"
               />
             </div>
 
@@ -156,7 +156,7 @@ export function ProfileSettingsTab({
                 value={formProfile.targetRole}
                 onChange={(e) => setFormProfile({ ...formProfile, targetRole: e.target.value })}
                 placeholder="Contoh: Frontend Developer / Data Analyst"
-                className="mt-1 w-full rounded-md border border-[#E5E7EB] bg-[#FAFAFA] px-3 py-2 text-sm text-[#1F2937] focus:border-[#1E3A8A] focus:bg-white focus:outline-none"
+                className="mt-1 min-h-[44px] w-full rounded-md border border-[#E5E7EB] bg-[#FAFAFA] px-3 py-2 text-base text-[#1F2937] focus:border-[#1E3A8A] focus:bg-white focus:outline-none md:min-h-[38px] md:text-sm"
               />
             </div>
 
@@ -170,7 +170,7 @@ export function ProfileSettingsTab({
                 value={formProfile.education}
                 onChange={(e) => setFormProfile({ ...formProfile, education: e.target.value })}
                 placeholder="Contoh: S1 Teknik Informatika"
-                className="mt-1 w-full rounded-md border border-[#E5E7EB] bg-[#FAFAFA] px-3 py-2 text-sm text-[#1F2937] focus:border-[#1E3A8A] focus:bg-white focus:outline-none"
+                className="mt-1 min-h-[44px] w-full rounded-md border border-[#E5E7EB] bg-[#FAFAFA] px-3 py-2 text-base text-[#1F2937] focus:border-[#1E3A8A] focus:bg-white focus:outline-none md:min-h-[38px] md:text-sm"
               />
             </div>
 
@@ -186,7 +186,7 @@ export function ProfileSettingsTab({
                   setFormProfile({ ...formProfile, preferredLocation: e.target.value })
                 }
                 placeholder="Contoh: Jakarta / Remote"
-                className="mt-1 w-full rounded-md border border-[#E5E7EB] bg-[#FAFAFA] px-3 py-2 text-sm text-[#1F2937] focus:border-[#1E3A8A] focus:bg-white focus:outline-none"
+                className="mt-1 min-h-[44px] w-full rounded-md border border-[#E5E7EB] bg-[#FAFAFA] px-3 py-2 text-base text-[#1F2937] focus:border-[#1E3A8A] focus:bg-white focus:outline-none md:min-h-[38px] md:text-sm"
               />
             </div>
           </div>
@@ -201,7 +201,7 @@ export function ProfileSettingsTab({
               value={formProfile.skillsText}
               onChange={(e) => setFormProfile({ ...formProfile, skillsText: e.target.value })}
               placeholder="SQL, Python, Excel, Tableau, Git, Komunikasi"
-              className="mt-1 w-full rounded-md border border-[#E5E7EB] bg-[#FAFAFA] px-3 py-2 text-sm text-[#1F2937] focus:border-[#1E3A8A] focus:bg-white focus:outline-none"
+              className="mt-1 min-h-[44px] w-full rounded-md border border-[#E5E7EB] bg-[#FAFAFA] px-3 py-2 text-base text-[#1F2937] focus:border-[#1E3A8A] focus:bg-white focus:outline-none md:min-h-[38px] md:text-sm"
             />
             {parsedSkills.length > 0 && (
               <div className="mt-2.5 flex flex-wrap gap-1.5">
@@ -229,11 +229,11 @@ export function ProfileSettingsTab({
                 setFormProfile({ ...formProfile, experienceSummary: e.target.value })
               }
               placeholder="Ceritakan secara singkat pengalaman kerja, proyek relevan, atau pencapaian utama Anda..."
-              className="mt-1 w-full rounded-md border border-[#E5E7EB] bg-[#FAFAFA] px-3 py-2 text-sm leading-relaxed text-[#1F2937] focus:border-[#1E3A8A] focus:bg-white focus:outline-none"
+              className="mt-1 w-full rounded-md border border-[#E5E7EB] bg-[#FAFAFA] px-3 py-2 text-base leading-relaxed text-[#1F2937] focus:border-[#1E3A8A] focus:bg-white focus:outline-none md:text-sm"
             />
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E5E7EB] pt-4">
+          <div className="flex flex-col-reverse justify-between gap-3 border-t border-[#E5E7EB] pt-4 sm:flex-row sm:items-center">
             <div className="text-xs text-[#065F46]">
               {profileSavedMsg && (
                 <span className="inline-flex items-center gap-1 font-medium">
@@ -244,7 +244,7 @@ export function ProfileSettingsTab({
             </div>
             <button
               type="submit"
-              className="rounded-md bg-[#1E3A8A] px-4 py-2 text-sm font-medium text-white hover:bg-[#172E6E] transition-colors"
+              className="min-h-[44px] w-full rounded-md bg-[#1E3A8A] px-4 py-2 text-sm font-medium text-white hover:bg-[#172E6E] transition-colors sm:w-auto"
             >
               Simpan Profil & Hitung Ulang Skor
             </button>
@@ -256,7 +256,7 @@ export function ProfileSettingsTab({
           {/* Gemini API Key Card */}
           <section
             aria-label="Pengaturan Google Gemini API"
-            className="rounded-lg border border-[#E5E7EB] bg-white p-5 sm:p-6 space-y-4"
+            className="rounded-lg border border-[#E5E7EB] bg-white p-4 sm:p-6 space-y-4"
           >
             <div>
               <h2 className="font-serif text-lg font-semibold text-[#1F2937]">
@@ -279,13 +279,13 @@ export function ProfileSettingsTab({
                   onChange={(e) => setKeyInput(e.target.value)}
                   placeholder="AIza..."
                   autoComplete="off"
-                  className="w-full rounded-md border border-[#E5E7EB] bg-[#FAFAFA] px-3 py-2 font-mono text-xs text-[#1F2937] focus:border-[#1E3A8A] focus:bg-white focus:outline-none"
+                  className="min-h-[44px] w-full rounded-md border border-[#E5E7EB] bg-[#FAFAFA] px-3 py-2 font-mono text-base text-[#1F2937] focus:border-[#1E3A8A] focus:bg-white focus:outline-none md:min-h-[38px] md:text-xs"
                 />
                 <button
                   type="button"
                   onClick={() => setShowKey((v) => !v)}
                   aria-label={showKey ? 'Sembunyikan API Key' : 'Tampilkan API Key'}
-                  className="rounded-md border border-[#E5E7EB] bg-white p-2 text-[#4B5563] hover:bg-[#F3F4F6]"
+                  className="flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-md border border-[#E5E7EB] bg-white text-[#4B5563] hover:bg-[#F3F4F6] md:min-h-[38px] md:min-w-[38px]"
                 >
                   {showKey ? (
                     <EyeOff className="h-4 w-4" aria-hidden="true" />
@@ -301,7 +301,7 @@ export function ProfileSettingsTab({
                 type="button"
                 disabled={testingKey}
                 onClick={handleSaveAndTestKey}
-                className="rounded-md bg-[#1E3A8A] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#172E6E] disabled:opacity-60"
+                className="min-h-[44px] flex-1 rounded-md bg-[#1E3A8A] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#172E6E] disabled:opacity-60 sm:flex-initial md:min-h-[38px]"
               >
                 {testingKey ? 'Menguji Koneksi...' : 'Simpan & Uji Koneksi'}
               </button>
@@ -309,7 +309,7 @@ export function ProfileSettingsTab({
                 <button
                   type="button"
                   onClick={handleClearKey}
-                  className="rounded-md border border-[#E5E7EB] bg-white px-3 py-2 text-xs font-medium text-[#4B5563] hover:bg-[#F3F4F6]"
+                  className="min-h-[44px] rounded-md border border-[#E5E7EB] bg-white px-3 py-2 text-xs font-medium text-[#4B5563] hover:bg-[#F3F4F6] md:min-h-[38px]"
                 >
                   Hapus Key
                 </button>
@@ -358,7 +358,7 @@ export function ProfileSettingsTab({
           {/* Export / Import Data */}
           <section
             aria-label="Backup dan ekspor data"
-            className="rounded-lg border border-[#E5E7EB] bg-white p-5 sm:p-6 space-y-4"
+            className="rounded-lg border border-[#E5E7EB] bg-white p-4 sm:p-6 space-y-4"
           >
             <div>
               <h2 className="font-serif text-lg font-semibold text-[#1F2937]">
@@ -373,7 +373,7 @@ export function ProfileSettingsTab({
               <button
                 type="button"
                 onClick={() => exportBackupJson(profile, applications)}
-                className="inline-flex items-center justify-center gap-1.5 rounded-md border border-[#E5E7EB] bg-[#FAFAFA] px-3 py-2 text-xs font-medium text-[#1F2937] hover:bg-[#F3F4F6]"
+                className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-md border border-[#E5E7EB] bg-[#FAFAFA] px-3 py-2 text-xs font-medium text-[#1F2937] hover:bg-[#F3F4F6] md:min-h-[38px]"
               >
                 <Download className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Export Backup JSON</span>
@@ -383,7 +383,7 @@ export function ProfileSettingsTab({
                 type="button"
                 onClick={() => exportApplicationsCsv(applications)}
                 disabled={applications.length === 0}
-                className="inline-flex items-center justify-center gap-1.5 rounded-md border border-[#E5E7EB] bg-[#FAFAFA] px-3 py-2 text-xs font-medium text-[#1F2937] hover:bg-[#F3F4F6] disabled:opacity-50"
+                className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-md border border-[#E5E7EB] bg-[#FAFAFA] px-3 py-2 text-xs font-medium text-[#1F2937] hover:bg-[#F3F4F6] disabled:opacity-50 md:min-h-[38px]"
               >
                 <Download className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Export Tabel CSV</span>
@@ -392,7 +392,7 @@ export function ProfileSettingsTab({
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="inline-flex items-center justify-center gap-1.5 rounded-md border border-[#1E3A8A] bg-white px-3 py-2 text-xs font-medium text-[#1E3A8A] hover:bg-[#1E3A8A]/5 sm:col-span-2"
+                className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-md border border-[#1E3A8A] bg-white px-3 py-2 text-xs font-medium text-[#1E3A8A] hover:bg-[#1E3A8A]/5 sm:col-span-2 md:min-h-[38px]"
               >
                 <Upload className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Import Backup JSON</span>
@@ -425,7 +425,7 @@ export function ProfileSettingsTab({
                   onResetSamples();
                   setDataMessage({ ok: true, text: 'Contoh data awal berhasil dimuat kembali.' });
                 }}
-                className="inline-flex items-center gap-1 text-xs font-medium text-[#4B5563] hover:text-[#1F2937]"
+                className="inline-flex min-h-[40px] items-center gap-1 text-xs font-medium text-[#4B5563] hover:text-[#1F2937]"
               >
                 <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Muat Contoh Data</span>
@@ -435,7 +435,7 @@ export function ProfileSettingsTab({
                 <button
                   type="button"
                   onClick={() => setConfirmClear(true)}
-                  className="inline-flex items-center gap-1 text-xs font-medium text-[#991B1B] hover:underline"
+                  className="inline-flex min-h-[40px] items-center gap-1 text-xs font-medium text-[#991B1B] hover:underline"
                 >
                   <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Hapus Semua Lamaran</span>
@@ -450,14 +450,14 @@ export function ProfileSettingsTab({
                       setConfirmClear(false);
                       setDataMessage({ ok: true, text: 'Seluruh daftar lamaran telah dikosongkan.' });
                     }}
-                    className="rounded bg-[#991B1B] px-2 py-1 text-xs font-medium text-white"
+                    className="min-h-[36px] rounded bg-[#991B1B] px-3 py-1 text-xs font-medium text-white"
                   >
                     Ya
                   </button>
                   <button
                     type="button"
                     onClick={() => setConfirmClear(false)}
-                    className="rounded border border-[#E5E7EB] px-2 py-1 text-xs text-[#4B5563]"
+                    className="min-h-[36px] rounded border border-[#E5E7EB] px-3 py-1 text-xs text-[#4B5563]"
                   >
                     Batal
                   </button>

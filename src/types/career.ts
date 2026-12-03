@@ -111,3 +111,19 @@ export interface EditorialQuote {
   author: string;
   context: 'general' | 'rejection' | 'interview' | 'progress';
 }
+
+export interface SearchJobResult {
+  id: string;
+  title: string;
+  company: string;
+  source: JobSource | string;
+  location: string;
+  workMode: 'Remote' | 'Hybrid' | 'On-site';
+  postedLabel: string;
+  link: string;
+  summary: string;
+  fullDescription: string;
+  requiredSkills: string[];
+  match: MatchAnalysis;
+}
+
